@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gatita Studio - Install</title>
-<meta name="description" content="Install Gatita Studio, the full-screen terminal coding agent for Gatita. One line on macOS, Linux and Windows. Same account as Gatita, same limits.">
+<meta name="description" content="Download Gatita Studio Desktop or install Gatita Studio CLI on macOS, Linux and Windows. Same account as Gatita, same limits.">
 <style>
   /*
     Fixed dark theme, deliberate: this is the install page for a terminal tool
@@ -20,6 +20,7 @@
     --muted:    #9a958c;
     --faint:    #6b675f;
     --accent:   #f2b35c;
+    --accent-soft: rgba(242, 179, 92, 0.12);
     --success:  #8fc98f;
     --info:     #86b9d8;
     --focus:    #f2b35c;
@@ -74,18 +75,17 @@
   main { flex: 1; display: flex; flex-direction: column; }
 
   .hero {
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 48px 20px 40px;
-    gap: 18px;
+    padding: 44px 20px 36px;
+    gap: 16px;
   }
   .hero .cat {
     color: var(--accent);
-    font-size: clamp(72px, 15vw, 120px);
+    font-size: clamp(64px, 13vw, 108px);
     line-height: 1;
     user-select: none;
   }
@@ -110,7 +110,7 @@
   }
   @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
 
-  /* ---------- install: the copy section ---------- */
+  /* ---------- desktop download & CLI install sections ---------- */
   .install {
     flex: none;
     border-top: 1px solid var(--border);
@@ -121,6 +121,9 @@
     align-items: center;
     gap: 18px;
   }
+  .install.alt {
+    background: var(--ink);
+  }
 
   .label {
     color: var(--muted);
@@ -130,9 +133,125 @@
     user-select: none;
   }
 
-  .panel {
+  .desktop-panel {
     width: min(720px, 100%);
     background: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .desktop-primary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .desktop-primary-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .desktop-primary-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .desktop-primary-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+  .cta-btn:hover { opacity: 0.92; }
+  .cta-btn:active { transform: translateY(1px); }
+
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dl-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .dl-card:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  .dl-card.recommended {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .dl-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .dl-os { font-size: 12px; font-weight: 700; color: var(--text); }
+  .dl-meta { font-size: 11px; color: var(--muted); }
+  .dl-badge {
+    flex: none;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    background: var(--ink);
+    white-space: nowrap;
+  }
+  .dl-card.recommended .dl-badge { border-color: var(--accent); }
+
+  .dl-footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .dl-footer-links a { color: var(--info); text-decoration: none; }
+  .dl-footer-links a:hover { text-decoration: underline; }
+
+  .panel {
+    width: min(720px, 100%);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
@@ -170,6 +289,7 @@
     align-items: center;
     gap: 10px;
     padding: 18px 16px;
+    background: var(--ink);
   }
   .cmd {
     flex: 1;
@@ -211,54 +331,26 @@
   }
   .note a { color: var(--info); }
 
-  .checks {
-    width: min(720px, 100%);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 22px;
-    color: var(--muted);
-    font-size: 11.5px;
-  }
-  .checks li::before { content: "✓ "; color: var(--success); }
-
-  /* ---------- bottom status bar: the CLI status row, static ---------- */
-  .statusbar {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 20px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-    user-select: none;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 3px;
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
     .topbar { padding: 10px 14px; }
     .topbar .meta { display: none; }
-    .hero { padding: 36px 16px 32px; }
+    .hero { padding: 34px 16px 28px; }
+    .dl-grid { grid-template-columns: 1fr; }
+    .cta-btn { width: 100%; }
     .cmd-row { flex-direction: column; align-items: stretch; gap: 12px; }
     .cmd { font-size: 12px; }
     .copy { width: 100%; }
-    .statusbar .right { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .caret { animation: none; }
-    .copy { transition: none; }
+    .copy, .cta-btn, .dl-card { transition: none; }
   }
 </style>
 </head>
@@ -269,16 +361,77 @@
     <span class="cat" aria-hidden="true">ᓚᘏᗢ</span>
     <span class="name">GATITA STUDIO</span>
   </div>
+  <div class="meta" id="version-meta">v1.3.0 · desktop &amp; cli</div>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="wordmark">
     <div class="cat" aria-hidden="true">ᓚᘏᗢ</div>
     <h1 id="wordmark">G A T I T A S T U D I O</h1>
-    <p class="tagline">Your terminal. Her territory. <span class="caret" aria-hidden="true">▌</span></p>
+    <p class="tagline">Your desktop &amp; terminal. Her territory. <span class="caret" aria-hidden="true">▌</span></p>
   </section>
 
-  <section class="install" aria-label="Install Gatita Studio">
+  <section class="install" aria-label="Download Gatita Studio Desktop">
+    <div class="label" id="desktop-label">DESKTOP APP</div>
+
+    <div class="desktop-panel" aria-labelledby="desktop-label">
+      <div class="desktop-primary">
+        <div class="desktop-primary-copy">
+          <div class="desktop-primary-title" id="primary-dl-title">Gatita Studio Desktop</div>
+          <div class="desktop-primary-sub">Native Tauri app for Windows, macOS &amp; Linux · shares your Gatita account, chats &amp; tools</div>
+        </div>
+        <a
+          class="cta-btn"
+          id="primary-dl-btn"
+          href="https://github.com/gatitotech/studio-desktop/releases/latest"
+          rel="noopener"
+        >Download Desktop ↗</a>
+      </div>
+
+      <div class="dl-grid" id="desktop-grid">
+        <a class="dl-card" data-platform="win" href="https://github.com/gatitotech/studio-desktop/releases/latest" rel="noopener">
+          <span class="dl-info">
+            <span class="dl-os">Windows (x64)</span>
+            <span class="dl-meta" data-meta="win">.exe installer · Windows 10/11</span>
+          </span>
+          <span class="dl-badge">.exe ↗</span>
+        </a>
+        <a class="dl-card" data-platform="mac-arm64" href="https://github.com/gatitotech/studio-desktop/releases/latest" rel="noopener">
+          <span class="dl-info">
+            <span class="dl-os">macOS (Apple Silicon)</span>
+            <span class="dl-meta" data-meta="mac-arm64">arm64 .dmg · M1 / M2 / M3 / M4</span>
+          </span>
+          <span class="dl-badge">.dmg ↗</span>
+        </a>
+        <a class="dl-card" data-platform="mac-x64" href="https://github.com/gatitotech/studio-desktop/releases/latest" rel="noopener">
+          <span class="dl-info">
+            <span class="dl-os">macOS (Intel)</span>
+            <span class="dl-meta" data-meta="mac-x64">x64 .dmg · Intel Macs</span>
+          </span>
+          <span class="dl-badge">.dmg ↗</span>
+        </a>
+        <a class="dl-card" data-platform="linux" href="https://github.com/gatitotech/studio-desktop/releases/latest" rel="noopener">
+          <span class="dl-info">
+            <span class="dl-os">Linux (x64)</span>
+            <span class="dl-meta" data-meta="linux">.AppImage · universal x86_64</span>
+          </span>
+          <span class="dl-badge">.AppImage ↗</span>
+        </a>
+      </div>
+
+      <div class="dl-footer-links">
+        <span>
+          <a id="linux-deb-link" href="https://github.com/gatitotech/studio-desktop/releases/latest" rel="noopener">Linux .deb package ↗</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/gatitotech/studio-desktop/releases" rel="noopener">All releases on GitHub ↗</a>
+        </span>
+        <span>Requires <a href="https://nodejs.org" rel="noopener">Node.js 24+</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="install alt" aria-label="Install Gatita Studio CLI">
+    <div class="label" id="install-label">TERMINAL CLI</div>
 
     <div class="panel" aria-labelledby="install-label">
       <div class="tabs" role="tablist" aria-label="Platform" id="platform-tabs"></div>
@@ -299,6 +452,120 @@
 <span id="copy-live" class="sr-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);"></span>
 
 <script>
+  var RELEASES_API = 'https://api.github.com/repos/gatitotech/studio-desktop/releases/latest';
+
+  function detectClientPlatform() {
+    var ua = (navigator.userAgent || '').toLowerCase();
+    var plat = (navigator.platform || '').toLowerCase();
+    var archHint = ((navigator.userAgentData && navigator.userAgentData.platform) || '').toLowerCase();
+    if (ua.indexOf('windows') !== -1 || plat.indexOf('win') !== -1) {
+      return { id: 'win', label: 'Windows (x64)' };
+    }
+    if (ua.indexOf('mac') !== -1 || plat.indexOf('mac') !== -1 || archHint.indexOf('mac') !== -1) {
+      if (ua.indexOf('x86_64') !== -1 && ua.indexOf('arm') === -1) {
+        return { id: 'mac-x64', label: 'macOS (Intel)' };
+      }
+      return { id: 'mac-arm64', label: 'macOS (Apple Silicon)' };
+    }
+    if (ua.indexOf('linux') !== -1 || plat.indexOf('linux') !== -1) {
+      return { id: 'linux', label: 'Linux (x64)' };
+    }
+    return { id: 'win', label: 'Windows (x64)' };
+  }
+
+  function formatSize(bytes) {
+    var n = Number(bytes) || 0;
+    if (!n) return '';
+    return (n / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function pickAsset(assets, matcher) {
+    for (var i = 0; i < assets.length; i += 1) {
+      var a = assets[i];
+      if (a && a.name && a.browser_download_url && matcher(String(a.name))) return a;
+    }
+    return null;
+  }
+
+  function applyDetectedPlatform() {
+    var detected = detectClientPlatform();
+    var cards = document.querySelectorAll('.dl-card');
+    cards.forEach(function (card) {
+      card.classList.toggle('recommended', card.getAttribute('data-platform') === detected.id);
+    });
+    var btn = document.getElementById('primary-dl-btn');
+    var title = document.getElementById('primary-dl-title');
+    if (btn) btn.textContent = 'Download for ' + detected.label + ' ↗';
+    if (title) title.textContent = 'Gatita Studio Desktop · ' + detected.label;
+
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (hints) {
+        if (detected.id.indexOf('mac-') === 0 && hints && hints.architecture === 'x86') {
+          document.querySelectorAll('.dl-card').forEach(function (c) {
+            c.classList.toggle('recommended', c.getAttribute('data-platform') === 'mac-x64');
+          });
+          if (btn) btn.textContent = 'Download for macOS (Intel) ↗';
+          if (title) title.textContent = 'Gatita Studio Desktop · macOS (Intel)';
+        }
+      }).catch(function () {});
+    }
+  }
+
+  function hydrateGitHubRelease() {
+    if (typeof fetch !== 'function') return;
+    fetch(RELEASES_API, { headers: { accept: 'application/vnd.github+json' } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (release) {
+        if (!release || !Array.isArray(release.assets)) return;
+        var assets = release.assets;
+        var tag = String(release.tag_name || '').replace(/^v/i, '');
+        if (tag) {
+          var metaEl = document.getElementById('version-meta');
+          if (metaEl) metaEl.textContent = 'v' + tag + ' · desktop & cli';
+        }
+
+        var mapped = {
+          win: pickAsset(assets, function (n) { return /-setup\.exe$/i.test(n) || /\.exe$/i.test(n); })
+            || pickAsset(assets, function (n) { return /\.msi$/i.test(n); }),
+          'mac-arm64': pickAsset(assets, function (n) { return /\.dmg$/i.test(n) && /aarch64|arm64/i.test(n); }),
+          'mac-x64': pickAsset(assets, function (n) { return /\.dmg$/i.test(n) && /x64|x86_64/i.test(n); }),
+          linux: pickAsset(assets, function (n) { return /\.AppImage$/i.test(n); }),
+        };
+        var deb = pickAsset(assets, function (n) { return /\.deb$/i.test(n); });
+        if (deb) {
+          var debLink = document.getElementById('linux-deb-link');
+          if (debLink) {
+            debLink.href = deb.browser_download_url;
+            debLink.textContent = 'Linux .deb (' + formatSize(deb.size) + ') ↗';
+          }
+        }
+
+        Object.keys(mapped).forEach(function (key) {
+          var asset = mapped[key];
+          if (!asset) return;
+          var card = document.querySelector('.dl-card[data-platform="' + key + '"]');
+          if (card) card.href = asset.browser_download_url;
+          var meta = document.querySelector('[data-meta="' + key + '"]');
+          if (meta && asset.size) {
+            meta.textContent = asset.name + ' · ' + formatSize(asset.size);
+          }
+        });
+
+        var recCard = document.querySelector('.dl-card.recommended');
+        var recKey = recCard ? recCard.getAttribute('data-platform') : 'win';
+        var primaryAsset = mapped[recKey];
+        var btn = document.getElementById('primary-dl-btn');
+        if (btn && primaryAsset) {
+          btn.href = primaryAsset.browser_download_url;
+          btn.textContent = 'Download ' + primaryAsset.name + ' (' + formatSize(primaryAsset.size) + ')';
+        }
+      })
+      .catch(function () {});
+  }
+
+  applyDetectedPlatform();
+  hydrateGitHubRelease();
+
   var PLATFORMS = [
     {
       id: 'powershell',
@@ -423,7 +690,8 @@
     tabs.push(tab);
   });
 
-  select(0, false);
+  var detectedCliTab = detectClientPlatform().id === 'win' ? 0 : 1;
+  select(detectedCliTab, false);
 </script>
 </body>
 </html>
