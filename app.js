@@ -67,6 +67,26 @@ const getQueryParam = (key) => {
     return "";
   }
 };
+const syncSubdomainSessionCookie = async (redirectUrl) => {
+  const token = state.authToken || storageGet("token");
+  if (!redirectUrl || !token) return;
+  let origin = "";
+  try {
+    origin = new URL(redirectUrl).origin;
+  } catch (_) {
+    return;
+  }
+  if (origin !== "https://news.gatita.tech" && origin !== "https://search.gatita.tech") {
+    return;
+  }
+  try {
+    await fetch("https://api.clankr.tech/ask-api/me", {
+      credentials: "include",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch (_) {}
+};
+
 const getPostLoginRedirect = () => {
   return window.GatitaSessionLinks.safeAccountRedirect(getQueryParam("redirect"), window.location.origin);
 };
@@ -4613,6 +4633,7 @@ const submitAuth = async () => {
     state.messages = [];
     const postLoginRedirect = getPostLoginRedirect();
     if (postLoginRedirect && data.user.emailVerified !== false) {
+      await syncSubdomainSessionCookie(postLoginRedirect);
       window.location.assign(postLoginRedirect);
       return;
     }
@@ -5416,6 +5437,7 @@ const initializeApp = async () => {
   } else if (isLoginEntryPage() && state.user) {
     const postLoginRedirect = getPostLoginRedirect();
     if (postLoginRedirect && state.user?.emailVerified !== false) {
+      await syncSubdomainSessionCookie(postLoginRedirect);
       window.location.replace(postLoginRedirect);
       return;
     }

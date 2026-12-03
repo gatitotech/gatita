@@ -8,7 +8,7 @@
       if (destination.origin === origin && candidate.startsWith('/') && !candidate.startsWith('//')) {
         return destination.pathname + destination.search + destination.hash;
       }
-      if (destination.origin === 'https://search.gatita.tech') return destination.href;
+      if (destination.origin === 'https://search.gatita.tech' || destination.origin === 'https://news.gatita.tech') return destination.href;
     } catch (_) {}
     return '';
   }
