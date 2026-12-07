@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gatita Studio - Install</title>
-<meta name="description" content="Download Gatita Studio Desktop or install Gatita Studio CLI on macOS, Linux and Windows. Same account as Gatita, same limits.">
+<meta name="description" content="Download Gatita Studio Desktop or install Gatita Studio CLI on macOS, Linux and Windows. Start with 50 free Creds and 1-hour unlimited model passes.">
 <style>
   /*
     Fixed dark theme, deliberate: this is the install page for a terminal tool
@@ -110,7 +110,7 @@
   }
   @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
 
-  /* ---------- desktop download & CLI install sections ---------- */
+  /* ---------- desktop download, CLI install & creds sections ---------- */
   .install {
     flex: none;
     border-top: 1px solid var(--border);
@@ -322,6 +322,65 @@
   .copy:hover { border-color: var(--accent); color: var(--accent); }
   .copy.done { border-color: var(--success); color: var(--success); }
 
+  /* ---------- creds & passes pricing block ---------- */
+  .creds-panel {
+    width: min(720px, 100%);
+    background: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .creds-lead {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .creds-lead strong { color: var(--text); }
+  .pass-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .pass-table th, .pass-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pass-table th {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pass-table tr:last-child td { border-bottom: 0; }
+  .pass-cost { text-align: right; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .pass-cost.free { color: var(--success); }
+
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tier-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .tier-row strong { color: var(--text); }
+  .tier-row .tier-detail { color: var(--muted); font-size: 11.5px; }
+  .tier-row .tier-price { color: var(--accent); font-weight: 700; white-space: nowrap; }
+
   .note {
     width: min(720px, 100%);
     margin: 0;
@@ -361,7 +420,7 @@
     <span class="cat" aria-hidden="true">ᓚᘏᗢ</span>
     <span class="name">GATITA STUDIO</span>
   </div>
-  <div class="meta" id="version-meta">v1.3.0 · desktop &amp; cli</div>
+  <div class="meta" id="version-meta">v1.4.0 · desktop &amp; cli</div>
 </header>
 
 <main>
@@ -378,7 +437,7 @@
       <div class="desktop-primary">
         <div class="desktop-primary-copy">
           <div class="desktop-primary-title" id="primary-dl-title">Gatita Studio Desktop</div>
-          <div class="desktop-primary-sub">Native Tauri app for Windows, macOS &amp; Linux · shares your Gatita account, chats &amp; tools</div>
+          <div class="desktop-primary-sub">Native Tauri app for Windows, macOS &amp; Linux · v1.4.0 required for Creds &amp; 1-hour model passes</div>
         </div>
         <a
           class="cta-btn"
@@ -413,7 +472,7 @@
         <a class="dl-card" data-platform="linux" href="https://github.com/gatitotech/studio-desktop/releases/latest" rel="noopener">
           <span class="dl-info">
             <span class="dl-os">Linux (x64)</span>
-            <span class="dl-meta" data-meta="linux">.AppImage · universal x86_64</span>
+            <span class="dl-meta" data-meta="linux">.AppImage · Wayland &amp; X11</span>
           </span>
           <span class="dl-badge">.AppImage ↗</span>
         </a>
@@ -443,9 +502,65 @@
 
     <p class="note" id="platform-note" aria-live="polite"></p>
     <p class="note" style="font-size:11px;">
-      Nothing else is required. Sign in with the same Gatita account you already use.
+      Nothing else is required. Sign in with your Gatita account to get <strong>50 free sign-up Creds</strong>.
       Node 24 or newer comes from <a href="https://nodejs.org" rel="noopener">nodejs.org</a>.
     </p>
+  </section>
+
+  <section class="install" aria-label="Creds and 1-hour model passes">
+    <div class="label" id="creds-label">CREDS &amp; 1-HOUR PASSES</div>
+
+    <div class="creds-panel" aria-labelledby="creds-label">
+      <p class="creds-lead">
+        No per-message token math. Unlock any model for <strong>1 full hour of unlimited messages</strong> using integer Creds. Every new account starts with <strong>50 free Creds</strong> (up to 5,000 Creds balance cap).
+      </p>
+
+      <table class="pass-table" aria-label="Model 1-hour pass costs">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>1-Hour Pass</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Gatita Light</td><td class="pass-cost free">Free (always unlocked)</td></tr>
+          <tr><td>Gatita Aura</td><td class="pass-cost">1 Cred / hr</td></tr>
+          <tr><td>Gatita Valor</td><td class="pass-cost">2 Creds / hr</td></tr>
+          <tr><td>Gatita Genesis</td><td class="pass-cost">5 Creds / hr</td></tr>
+          <tr><td>Kimi K3.1 Pro</td><td class="pass-cost">8 Creds / hr</td></tr>
+          <tr><td>Gatita Orion</td><td class="pass-cost">10 Creds / hr</td></tr>
+        </tbody>
+      </table>
+
+      <div class="tier-list">
+        <div class="tier-row">
+          <div>
+            <strong>Free</strong>
+            <div class="tier-detail">50 sign-up Creds · +5 daily Creds · Gatita Light always free</div>
+          </div>
+          <span class="tier-price">Free</span>
+        </div>
+        <div class="tier-row">
+          <div>
+            <strong>Gatita Plus</strong>
+            <div class="tier-detail">+400 monthly Creds · +15 daily Creds · Reasoning &amp; Deep Research</div>
+          </div>
+          <span class="tier-price">$1.99/mo</span>
+        </div>
+        <div class="tier-row">
+          <div>
+            <strong>Gatita Pro</strong>
+            <div class="tier-detail">+1,000 monthly Creds · +30 daily Creds · Priority Queue</div>
+          </div>
+          <span class="tier-price">$2.99/mo</span>
+        </div>
+      </div>
+
+      <div class="dl-footer-links">
+        <span>Create your account at <a href="https://gatita.tech">gatita.tech ↗</a> to claim 50 free Creds</span>
+        <a href="https://gatita.tech/api#plan">Compare plans &amp; upgrade ↗</a>
+      </div>
+    </div>
   </section>
 </main>
 

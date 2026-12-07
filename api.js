@@ -72,6 +72,11 @@
       priceLabel: "Free",
       dailyRequestLimit: 200,
       requestsPerMinute: 3,
+      monthlyCreds: 0,
+      dailyCreds: 5,
+      signupBonusCreds: 50,
+      maxCredsBalance: 5000,
+      reasoning: false,
       research: true,
       deepResearch: false,
       agent: false,
@@ -86,6 +91,11 @@
       priceLabel: "$1.99/mo",
       dailyRequestLimit: 2000,
       requestsPerMinute: 6,
+      monthlyCreds: 400,
+      dailyCreds: 15,
+      signupBonusCreds: 50,
+      maxCredsBalance: 5000,
+      reasoning: true,
       research: true,
       deepResearch: true,
       agent: true,
@@ -99,7 +109,12 @@
       displayName: "Gatita Pro",
       priceLabel: "$2.99/mo",
       dailyRequestLimit: 20000,
-      requestsPerMinute: 10,
+      requestsPerMinute: 18,
+      monthlyCreds: 1000,
+      dailyCreds: 30,
+      signupBonusCreds: 50,
+      maxCredsBalance: 5000,
+      reasoning: true,
       research: true,
       deepResearch: true,
       agent: true,
@@ -111,6 +126,10 @@
 
   const PLAN_MATRIX = [
     { label: "Price", get: (t) => t.priceLabel || "Free" },
+    { label: "Sign-up Creds", get: (t) => `${formatNumber(t.signupBonusCreds || 50)} free` },
+    { label: "Monthly Studio Creds", get: (t) => (t.monthlyCreds ? `+${formatNumber(t.monthlyCreds)} / mo` : "0") },
+    { label: "Daily Studio Creds", get: (t) => `+${formatNumber(t.dailyCreds || 5)} / day` },
+    { label: "Max Creds balance", get: (t) => formatNumber(t.maxCredsBalance || 5000) },
     { label: "Requests / day", get: (t) => formatNumber(t.dailyRequestLimit) },
     { label: "Requests / min", get: (t) => formatNumber(t.requestsPerMinute) },
     {
@@ -121,6 +140,7 @@
       label: "Deep research",
       get: (t) => (t.deepResearch ? "check" : "x"),
     },
+    { label: "Reasoning levels", get: (t) => (t.reasoning ? "check" : "x") },
     { label: "Gatita Agent", get: (t) => (t.agent ? "check" : "x") },
     {
       label: "Priority queue",
@@ -1257,10 +1277,13 @@
             <div class="tier-head"><h3>${escapeHtml(tier.displayName || tier.name)}</h3>${badge}</div>
             <p class="tier-price">${escapeHtml(tier.priceLabel || "Free")}</p>
             <ul class="tier-features">
-              <li><i data-lucide="check"></i>${escapeHtml(formatNumber(tier.dailyRequestLimit))} requests / day</li>
+              <li><i data-lucide="check"></i>${tier.monthlyCreds ? `+${escapeHtml(formatNumber(tier.monthlyCreds))} monthly Studio Creds` : "50 free sign-up Studio Creds"}</li>
+              <li><i data-lucide="check"></i>+${escapeHtml(formatNumber(tier.dailyCreds || 5))} daily Studio Creds (up to ${escapeHtml(formatNumber(tier.maxCredsBalance || 5000))} cap)</li>
+              <li><i data-lucide="check"></i>1-hour unlimited model passes (Gatita Light always free)</li>
+              <li><i data-lucide="check"></i>${escapeHtml(formatNumber(tier.dailyRequestLimit))} API requests / day</li>
               <li><i data-lucide="check"></i>${escapeHtml(formatNumber(tier.requestsPerMinute))} requests / min</li>
-              <li><i data-lucide="check"></i>No token limit</li>
               ${tier.research ? '<li><i data-lucide="check"></i>Research mode</li>' : ""}
+              ${tier.reasoning ? '<li><i data-lucide="check"></i>Off, Low, and Max reasoning on supported models</li>' : ""}
               ${tier.deepResearch ? '<li><i data-lucide="check"></i>Deep research</li>' : ""}
               ${tier.agent ? '<li><i data-lucide="check"></i>Gatita Agent</li>' : ""}
               ${tier.priorityQueue ? '<li><i data-lucide="check"></i>Priority in queue</li>' : ""}
